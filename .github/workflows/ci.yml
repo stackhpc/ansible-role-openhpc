@@ -14,7 +14,7 @@ jobs:
     # as the container command is flaky.
     # This job builds an image using the upstream rockylinux/rockylinux:9 image which ensures
     # that the image used for the molecule workflow is always updated.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: molecule/images
@@ -36,7 +36,7 @@ jobs:
     
   molecule:
     name: Molecule
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build
     strategy:
       fail-fast: false
@@ -128,7 +128,7 @@ jobs:
 
   checks:
     name: Checks
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out the codebase.
         uses: actions/checkout@v3
